@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "138837982230",
+    "project_id": "siaga-ae35b",
+    "storage_bucket": "siaga-ae35b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:138837982230:android:8cfe95284b02d963fbc937",
+        "android_client_info": {
+          "package_name": "com.febi.siaga"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "138837982230-bm8urhs3bf45p4ip3ibcdghjfsu0sjid.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.febi.siaga",
+            "certificate_hash": "a18725176f9c72c9adc99f1a5286a3ce97dd1b40"
+          }
+        },
+        {
+          "client_id": "138837982230-oihquv0v83vs9cjfkfvqkgln74gv6kla.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyABLP2JHMYUPhQIJwyi9T0uQ6vS4LqhCUU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "138837982230-oihquv0v83vs9cjfkfvqkgln74gv6kla.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
