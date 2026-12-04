@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/storage/prefs.dart';
 import '../../core/theme/app_colors.dart';
+import '../auth/auth_providers.dart';
 
 class SplashPage extends ConsumerStatefulWidget {
   const SplashPage({super.key});
@@ -19,12 +20,17 @@ class _SplashPageState extends ConsumerState<SplashPage> {
     _next();
   }
 
+  /// Urutan: belum pernah lihat onboarding -> onboarding;
+  /// sudah login -> beranda; belum login -> halaman masuk.
   Future<void> _next() async {
-    await Future<void>.delayed(const Duration(milliseconds: 2200));
+    final auth = ref.read(authRepositoryProvider);
+    await Future<void>.delayed(const Duration(milliseconds: 2000));
+    // Tunggu Firebase selesai memulihkan sesi login terakhir.
+    final user = await auth.authStateChanges().first;
     if (!mounted) return;
     final seen =
         ref.read(sharedPreferencesProvider).getBool(kOnboardingSeen) ?? false;
-    context.go(seen ? '/login' : '/onboarding');
+    context.go(!seen ? '/onboarding' : (user != null ? '/home' : '/login'));
   }
 
   @override
