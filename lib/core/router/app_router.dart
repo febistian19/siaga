@@ -8,6 +8,10 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/auth_providers.dart';
 import '../../features/auth/login_page.dart';
 import '../../features/auth/register_page.dart';
+import '../../features/cuaca/cuaca_page.dart';
+import '../../features/gempa/detail_gempa_page.dart';
+import '../../features/gempa/gempa_page.dart';
+import '../../features/gempa/models/earthquake.dart';
 import '../../features/onboarding/onboarding_page.dart';
 import '../../features/profile/profile_page.dart';
 import '../../features/splash/splash_page.dart';
@@ -42,9 +46,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       final loggedIn = auth.currentUser != null;
       final loc = state.matchedLocation;
-      // Belum login tapi membuka halaman yang butuh login -> ke halaman masuk.
       if (!loggedIn && !_publicRoutes.contains(loc)) return '/login';
-      // Sudah login tapi membuka halaman masuk/daftar -> ke beranda.
       if (loggedIn && (loc == '/login' || loc == '/register')) return '/home';
       return null;
     },
@@ -66,16 +68,24 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [
             GoRoute(
               path: '/gempa',
-              builder: (_, __) => const ComingSoonPage(
-                  title: 'Gempa', icon: Icons.sensors_outlined),
+              builder: (_, __) => const GempaPage(),
+              routes: [
+                // Detail tetap di dalam tab Gempa, jadi bilah navigasi terlihat.
+                GoRoute(
+                  path: 'detail',
+                  builder: (_, state) {
+                    final quake = state.extra;
+                    if (quake is Earthquake) {
+                      return DetailGempaPage(quake: quake);
+                    }
+                    return const GempaPage();
+                  },
+                ),
+              ],
             ),
           ]),
           StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/cuaca',
-              builder: (_, __) => const ComingSoonPage(
-                  title: 'Cuaca', icon: Icons.cloud_outlined),
-            ),
+            GoRoute(path: '/cuaca', builder: (_, __) => const CuacaPage()),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(path: '/profil', builder: (_, __) => const ProfilePage()),
