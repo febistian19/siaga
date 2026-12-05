@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
@@ -98,10 +99,7 @@ class _CuacaContent extends StatelessWidget {
               ),
             ),
             TextButton(
-              onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                    content: Text('Pemilih lokasi dibuat di langkah berikutnya.')),
-              ),
+              onPressed: () => context.push('/lokasi'),
               child: const Text('Ganti Lokasi'),
             ),
           ],

@@ -46,9 +46,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   Future<void> _submit() async {
     if (!_form.currentState!.validate()) return;
-    await _run(() => ref
-        .read(authRepositoryProvider)
-        .signIn(_email.text.trim(), _pass.text));
+    await _run(
+      () => ref
+          .read(authRepositoryProvider)
+          .signIn(_email.text.trim(), _pass.text),
+    );
   }
 
   @override
@@ -64,12 +66,17 @@ class _LoginPageState extends ConsumerState<LoginPage> {
             children: [
               const AuthHeader(),
               const SizedBox(height: 40),
-              Text('Selamat Datang Kembali',
-                  style: text.headlineMedium
-                      ?.copyWith(fontWeight: FontWeight.w800)),
+              Text(
+                'Selamat Datang Kembali',
+                style: text.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
               const SizedBox(height: 8),
-              Text('Masuk untuk memantau lokasi favorit dan peringatan dini resmi BMKG.',
-                  style: text.bodyMedium?.copyWith(color: s.onSurfaceVariant)),
+              Text(
+                'Masuk untuk memantau lokasi favorit dan peringatan dini resmi BMKG.',
+                style: text.bodyMedium?.copyWith(color: s.onSurfaceVariant),
+              ),
               const SizedBox(height: 24),
               AuthCard(
                 child: Form(
@@ -83,7 +90,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                         autofillHints: const [AutofillHints.email],
                         decoration: const InputDecoration(
                           labelText: 'Email',
-                          hintText: 'nama@contoh.id',
+                          hintText: 'Email',
                         ),
                         validator: (v) => (v == null || !v.contains('@'))
                             ? 'Masukkan email yang valid'
@@ -97,9 +104,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           labelText: 'Kata Sandi',
                           hintText: 'Masukkan kata sandi',
                           suffixIcon: IconButton(
-                            icon: Icon(_obscure
-                                ? Icons.visibility_off_outlined
-                                : Icons.visibility_outlined),
+                            icon: Icon(
+                              _obscure
+                                  ? Icons.visibility_off_outlined
+                                  : Icons.visibility_outlined,
+                            ),
                             onPressed: () =>
                                 setState(() => _obscure = !_obscure),
                           ),
@@ -125,9 +134,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       GoogleButton(
                         onPressed: _loading
                             ? null
-                            : () => _run(() => ref
-                                .read(authRepositoryProvider)
-                                .signInWithGoogle()),
+                            : () => _run(
+                                () => ref
+                                    .read(authRepositoryProvider)
+                                    .signInWithGoogle(),
+                              ),
                       ),
                     ],
                   ),
@@ -137,13 +148,19 @@ class _LoginPageState extends ConsumerState<LoginPage> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text('Belum punya akun? ',
-                      style: TextStyle(color: s.onSurfaceVariant)),
+                  Text(
+                    'Belum punya akun? ',
+                    style: TextStyle(color: s.onSurfaceVariant),
+                  ),
                   GestureDetector(
                     onTap: () => context.go('/register'),
-                    child: Text('Daftar',
-                        style: TextStyle(
-                            fontWeight: FontWeight.w700, color: s.primary)),
+                    child: Text(
+                      'Daftar',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: s.primary,
+                      ),
+                    ),
                   ),
                 ],
               ),

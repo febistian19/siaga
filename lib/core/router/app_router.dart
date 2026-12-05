@@ -8,14 +8,15 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/auth_providers.dart';
 import '../../features/auth/login_page.dart';
 import '../../features/auth/register_page.dart';
+import '../../features/beranda/beranda_page.dart';
 import '../../features/cuaca/cuaca_page.dart';
 import '../../features/gempa/detail_gempa_page.dart';
 import '../../features/gempa/gempa_page.dart';
 import '../../features/gempa/models/earthquake.dart';
+import '../../features/lokasi/lokasi_page.dart';
 import '../../features/onboarding/onboarding_page.dart';
 import '../../features/profile/profile_page.dart';
 import '../../features/splash/splash_page.dart';
-import '../../shared/widgets/coming_soon_page.dart';
 import '../../shell/main_shell.dart';
 
 /// Memberi tahu router setiap kali status login berubah (masuk/keluar),
@@ -55,20 +56,21 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/onboarding', builder: (_, __) => const OnboardingPage()),
       GoRoute(path: '/login', builder: (_, __) => const LoginPage()),
       GoRoute(path: '/register', builder: (_, __) => const RegisterPage()),
+      GoRoute(path: '/lokasi', builder: (_, __) => const LokasiPage()),
       StatefulShellRoute.indexedStack(
         builder: (_, __, shell) => MainShell(shell: shell),
         branches: [
           StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/home',
-              builder: (_, __) => const ComingSoonPage(
-                  title: 'Beranda', icon: Icons.home_outlined),
-            ),
+            GoRoute(path: '/home', builder: (_, __) => const BerandaPage()),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(
               path: '/gempa',
-              builder: (_, __) => const GempaPage(),
+              builder: (_, state) {
+                // /gempa?tab=1 membuka tab M 5.0+ (dipakai menu di Beranda)
+                final tab = int.tryParse(state.uri.queryParameters['tab'] ?? '');
+                return GempaPage(initialTab: tab ?? 0);
+              },
               routes: [
                 // Detail tetap di dalam tab Gempa, jadi bilah navigasi terlihat.
                 GoRoute(

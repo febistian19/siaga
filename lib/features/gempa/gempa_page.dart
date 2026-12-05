@@ -8,13 +8,18 @@ import 'models/earthquake.dart';
 import 'widgets/quake_card.dart';
 
 class GempaPage extends StatelessWidget {
-  const GempaPage({super.key});
+  /// 0 = Terbaru, 1 = M 5.0+, 2 = Dirasakan
+  const GempaPage({super.key, this.initialTab = 0});
+  final int initialTab;
 
   @override
   Widget build(BuildContext context) {
     final s = Theme.of(context).colorScheme;
     return SafeArea(
       child: DefaultTabController(
+        // key: tab awal yang berbeda membuat TabController dibuat ulang.
+        key: ValueKey(initialTab),
+        initialIndex: initialTab < 0 ? 0 : (initialTab > 2 ? 2 : initialTab),
         length: 3,
         child: Column(
           children: [

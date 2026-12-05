@@ -34,6 +34,18 @@ class WeatherLocation {
   /// "Kec. Gambir, Jakarta Pusat"
   String get subjudul => 'Kec. $kecamatan, $kotaSingkat';
 
+  /// Selisih jam dari UTC untuk zona waktu lokasi.
+  int get zonaOffsetJam {
+    switch (timezone) {
+      case 'Asia/Makassar':
+        return 8;
+      case 'Asia/Jayapura':
+        return 9;
+      default:
+        return 7;
+    }
+  }
+
   /// WIB / WITA / WIT dari nama zona waktu.
   String get zona {
     switch (timezone) {
@@ -143,10 +155,19 @@ class DaySummary {
 }
 
 class WeatherForecast {
-  const WeatherForecast({required this.location, required this.points});
+  const WeatherForecast({
+    required this.location,
+    required this.points,
+    required this.fetchedAt,
+  });
 
   final WeatherLocation location;
   final List<WeatherPoint> points; // urut waktu
+  final DateTime fetchedAt; // UTC, kapan data diambil dari BMKG
+
+  /// Jam pengambilan data menurut zona waktu lokasi, mis. "07:00".
+  String get diperbaruiJam => formatHourMinute(
+      fetchedAt.add(Duration(hours: location.zonaOffsetJam)));
 
   /// Titik terakhir yang waktunya sudah lewat = kondisi "saat ini".
   WeatherPoint? current(DateTime nowUtc) {

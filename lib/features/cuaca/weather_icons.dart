@@ -19,3 +19,11 @@ IconData weatherIcon(String desc, {bool night = false}) {
   if (d.contains('cerah')) return night ? Icons.nightlight_round : Icons.wb_sunny;
   return Icons.cloud_queue;
 }
+
+/// Matahari = amber (sesuai desain); kondisi lain memakai warna [other].
+Color weatherIconColor(String desc,
+    {required bool night, required Color other}) {
+  final d = desc.toLowerCase();
+  final sunny = d.contains('cerah') && !d.contains('hujan');
+  return (sunny && !night) ? const Color(0xFFF59E0B) : other;
+}

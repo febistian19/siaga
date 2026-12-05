@@ -54,6 +54,10 @@ class CuacaRepository {
       throw Exception('Prakiraan cuaca tidak tersedia untuk lokasi ini');
     }
     points.sort((a, b) => a.utc.compareTo(b.utc));
-    return WeatherForecast(location: location, points: points);
+    return WeatherForecast(
+      location: location,
+      points: points,
+      fetchedAt: DateTime.now().toUtc(),
+    );
   }
 }
