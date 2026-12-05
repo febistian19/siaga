@@ -16,6 +16,7 @@ import '../../features/gempa/models/earthquake.dart';
 import '../../features/lokasi/lokasi_page.dart';
 import '../../features/onboarding/onboarding_page.dart';
 import '../../features/profile/profile_page.dart';
+import '../../features/profile/tentang_page.dart';
 import '../../features/splash/splash_page.dart';
 import '../../shell/main_shell.dart';
 
@@ -57,6 +58,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/login', builder: (_, __) => const LoginPage()),
       GoRoute(path: '/register', builder: (_, __) => const RegisterPage()),
       GoRoute(path: '/lokasi', builder: (_, __) => const LokasiPage()),
+      GoRoute(path: '/tentang', builder: (_, __) => const TentangPage()),
       StatefulShellRoute.indexedStack(
         builder: (_, __, shell) => MainShell(shell: shell),
         branches: [
