@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_colors.dart';
@@ -166,11 +167,11 @@ class _LokasiPageState extends ConsumerState<LokasiPage> {
           onChanged: (v) => setState(() => _query = v),
           decoration: InputDecoration(
             hintText: 'Cari kelurahan atau desa',
-            prefixIcon: const Icon(Icons.search),
+            prefixIcon: const Icon(Symbols.search),
             suffixIcon: _query.isEmpty
                 ? null
                 : IconButton(
-                    icon: const Icon(Icons.close),
+                    icon: const Icon(Symbols.close),
                     onPressed: () => setState(() {
                       _query = '';
                       _search.clear();
@@ -383,7 +384,7 @@ class _StepTile extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Icon(selected ? Icons.check_circle : Icons.arrow_drop_down,
+                  Icon(selected ? Symbols.check_circle : Symbols.arrow_drop_down,
                       color: selected ? s.primary : s.outline),
                 ],
               ),
@@ -422,7 +423,8 @@ class _SavedTile extends StatelessWidget {
           IconButton(
             tooltip: loc.isPrimary ? 'Lokasi utama' : 'Jadikan lokasi utama',
             icon: Icon(
-              loc.isPrimary ? Icons.star : Icons.star_border,
+              Symbols.star,
+              fill: loc.isPrimary ? 1 : 0,
               color: loc.isPrimary ? AppColors.warmAmber : s.outline,
             ),
             onPressed: loc.isPrimary ? null : onSetPrimary,
@@ -463,7 +465,7 @@ class _SavedTile extends StatelessWidget {
           ),
           IconButton(
             tooltip: 'Hapus lokasi',
-            icon: Icon(Icons.delete_outline, color: s.error),
+            icon: Icon(Symbols.delete, color: s.error),
             onPressed: onDelete,
           ),
         ],
@@ -512,7 +514,7 @@ class _WilayahSheetState extends State<_WilayahSheet> {
                   onChanged: (v) => setState(() => _q = v),
                   decoration: const InputDecoration(
                     hintText: 'Cari nama',
-                    prefixIcon: Icon(Icons.search),
+                    prefixIcon: Icon(Symbols.search),
                   ),
                 ),
                 const SizedBox(height: 8),

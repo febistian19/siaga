@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -77,15 +78,15 @@ class BerandaPage extends ConsumerWidget {
                 ),
                 HeaderIconButton(
                   icon: isDark
-                      ? Icons.light_mode_outlined
-                      : Icons.dark_mode_outlined,
+                      ? Symbols.light_mode
+                      : Symbols.dark_mode,
                   tooltip: isDark ? 'Mode terang' : 'Mode gelap',
                   onPressed: () =>
                       ref.read(themeModeProvider.notifier).setDark(!isDark),
                 ),
                 const SizedBox(width: 8),
                 HeaderIconButton(
-                  icon: Icons.notifications_outlined,
+                  icon: Symbols.notifications,
                   tooltip: 'Notifikasi peringatan dini',
                   showDot: true,
                   onPressed: () => _soon(context, 'Notifikasi peringatan dini'),
@@ -205,7 +206,7 @@ class _WeatherHeroContent extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          const Icon(Icons.location_on_outlined,
+                          const Icon(Symbols.location_on,
                               size: 14, color: _lightBlue),
                           const SizedBox(width: 6),
                           Text('LOKASI TERSIMPAN',
@@ -280,10 +281,10 @@ class _WeatherHeroContent extends StatelessWidget {
               child: Row(
                 children: [
                   Expanded(
-                      child: stat(Icons.water_drop_outlined, 'KELEMBAPAN',
+                      child: stat(Symbols.humidity_percentage, 'KELEMBAPAN',
                           '${cur.humidity}%')),
                   Expanded(
-                      child: stat(Icons.air, 'ANGIN',
+                      child: stat(Symbols.air, 'ANGIN',
                           '${cur.windSpeed.round()} km/j')),
                 ],
               ),
@@ -456,7 +457,7 @@ class _LatestQuakeCard extends StatelessWidget {
                     children: [
                       Expanded(
                         child: info(
-                          Icons.schedule,
+                          Symbols.schedule,
                           'WAKTU',
                           Text(quake.jam,
                               style: text.bodySmall?.copyWith(
@@ -465,7 +466,7 @@ class _LatestQuakeCard extends StatelessWidget {
                       ),
                       Expanded(
                         child: info(
-                          Icons.vertical_align_bottom,
+                          Symbols.vertical_align_bottom,
                           'KEDALAMAN',
                           Text.rich(
                             TextSpan(
@@ -509,18 +510,18 @@ class _QuickMenu extends StatelessWidget {
     final text = Theme.of(context).textTheme;
 
     final items = <_MenuItem>[
-      _MenuItem(Icons.sensors, 'Gempa Terbaru', s.primary,
+      _MenuItem(Symbols.sensors, 'Gempa Terbaru', s.primary,
           s.surfaceContainerLow, () => context.go('/gempa')),
-      _MenuItem(Icons.crisis_alert, 'Gempa M5+', s.secondary,
+      _MenuItem(Symbols.crisis_alert, 'Gempa M5+', s.secondary,
           s.secondaryContainer.withValues(alpha: 0.6),
           () => context.go('/gempa?tab=1')),
-      _MenuItem(Icons.vibration, 'Gempa Dirasakan', s.primary,
+      _MenuItem(Symbols.mobile_vibrate, 'Gempa Dirasakan', s.primary,
           s.surfaceContainerLow, () => context.go('/gempa?tab=2')),
-      _MenuItem(Icons.cloud_queue, 'Prakiraan Cuaca', s.primary,
+      _MenuItem(Symbols.partly_cloudy_day, 'Prakiraan Cuaca', s.primary,
           s.surfaceContainerLow, () => context.go('/cuaca')),
-      _MenuItem(Icons.my_location, 'Lokasi Saya', s.primary,
+      _MenuItem(Symbols.my_location, 'Lokasi Saya', s.primary,
           s.surfaceContainerLow, () => context.push('/lokasi')),
-      _MenuItem(Icons.shield_outlined, 'Tips Siaga', s.tertiary,
+      _MenuItem(Symbols.shield, 'Tips Siaga', s.tertiary,
           s.tertiaryContainer.withValues(alpha: 0.6),
           () => _soon(context, 'Halaman Tips Siaga')),
     ];
@@ -638,7 +639,7 @@ class _RetryMessage extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(Icons.wifi_off_rounded,
+        Icon(Symbols.wifi_off,
             size: 32, color: Theme.of(context).colorScheme.outline),
         const SizedBox(height: 8),
         Text(message),

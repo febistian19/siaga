@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/theme/app_colors.dart';
@@ -77,7 +78,7 @@ class DetailGempaPage extends StatelessWidget {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.map_outlined, size: 40, color: s.outline),
+                        Icon(Symbols.map, size: 40, color: s.outline),
                         const SizedBox(height: 8),
                         Text('Peta guncangan belum tersedia untuk gempa ini.',
                             textAlign: TextAlign.center,
@@ -166,7 +167,7 @@ class DetailGempaPage extends StatelessWidget {
           const SizedBox(height: 16),
           OutlinedButton.icon(
             onPressed: () => _copySummary(context),
-            icon: const Icon(Icons.copy_outlined),
+            icon: const Icon(Symbols.content_copy),
             label: const Text('Salin Ringkasan'),
           ),
           const SizedBox(height: 16),

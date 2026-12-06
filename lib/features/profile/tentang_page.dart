@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
@@ -55,7 +56,7 @@ class TentangPage extends StatelessWidget {
                     color: AppColors.oceanBlue,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.monitor_heart_outlined,
+                  child: const Icon(Symbols.monitor_heart,
                       size: 44, color: Colors.white),
                 ),
                 const SizedBox(height: 12),

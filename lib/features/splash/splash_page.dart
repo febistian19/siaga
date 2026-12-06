@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -69,7 +70,7 @@ class _SplashPageState extends ConsumerState<SplashPage> {
                             shape: BoxShape.circle,
                             border: Border.all(color: Colors.white, width: 3),
                           ),
-                          child: const Icon(Icons.monitor_heart_outlined,
+                          child: const Icon(Symbols.monitor_heart,
                               size: 56, color: Colors.white),
                         ),
                         const SizedBox(height: 24),

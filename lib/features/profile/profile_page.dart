@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -98,15 +99,15 @@ class ProfilePage extends ConsumerWidget {
               ),
               HeaderIconButton(
                 icon: isDark
-                    ? Icons.light_mode_outlined
-                    : Icons.dark_mode_outlined,
+                    ? Symbols.light_mode
+                    : Symbols.dark_mode,
                 tooltip: isDark ? 'Mode terang' : 'Mode gelap',
                 onPressed: () =>
                     ref.read(themeModeProvider.notifier).setDark(!isDark),
               ),
               const SizedBox(width: 8),
               HeaderIconButton(
-                icon: Icons.notifications_outlined,
+                icon: Symbols.notifications,
                 tooltip: 'Notifikasi peringatan dini',
                 showDot: true,
                 onPressed: () => _toast(
@@ -177,7 +178,7 @@ class ProfilePage extends ConsumerWidget {
                           color: s.primaryContainer.withValues(alpha: 0.7),
                           borderRadius: BorderRadius.circular(kRadiusMd),
                         ),
-                        child: Icon(Icons.bookmark_outline, color: s.primary),
+                        child: Icon(Symbols.bookmark, color: s.primary),
                       ),
                       const SizedBox(width: 16),
                       Expanded(
@@ -199,7 +200,7 @@ class ProfilePage extends ConsumerWidget {
                           ],
                         ),
                       ),
-                      Icon(Icons.chevron_right, color: s.outline),
+                      Icon(Symbols.chevron_right, color: s.outline),
                     ],
                   ),
                 ),
@@ -217,7 +218,7 @@ class ProfilePage extends ConsumerWidget {
             child: Column(
               children: [
                 _SettingRow(
-                  icon: Icons.dark_mode_outlined,
+                  icon: Symbols.dark_mode,
                   title: 'Mode Gelap',
                   trailing: Switch(
                     value: isDark,
@@ -226,7 +227,7 @@ class ProfilePage extends ConsumerWidget {
                   ),
                 ),
                 _SettingRow(
-                  icon: Icons.notifications_active_outlined,
+                  icon: Symbols.notifications_active,
                   title: 'Notifikasi Gempa',
                   subtitle: 'Segera hadir',
                   // Belum ada fitur notifikasi: saklar sengaja nonaktif
@@ -236,9 +237,9 @@ class ProfilePage extends ConsumerWidget {
                       'Notifikasi gempa belum tersedia di versi ini.'),
                 ),
                 _SettingRow(
-                  icon: Icons.info_outline,
+                  icon: Symbols.info,
                   title: 'Tentang Siaga',
-                  trailing: Icon(Icons.chevron_right, color: s.outline),
+                  trailing: Icon(Symbols.chevron_right, color: s.outline),
                   onTap: () => context.push('/tentang'),
                 ),
               ],
@@ -259,7 +260,7 @@ class ProfilePage extends ConsumerWidget {
                     color: s.primaryContainer,
                     borderRadius: BorderRadius.circular(kRadiusMd),
                   ),
-                  child: Icon(Icons.verified_user_outlined,
+                  child: Icon(Symbols.verified_user,
                       color: s.onPrimaryContainer),
                 ),
                 const SizedBox(width: 16),
@@ -291,7 +292,7 @@ class ProfilePage extends ConsumerWidget {
               foregroundColor: s.onErrorContainer,
             ),
             onPressed: () => _confirmLogout(context, ref),
-            icon: const Icon(Icons.logout),
+            icon: const Icon(Symbols.logout),
             label: const Text('Keluar'),
           ),
         ],

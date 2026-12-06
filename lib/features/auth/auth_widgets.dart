@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
@@ -20,7 +21,7 @@ class AuthHeader extends StatelessWidget {
             color: AppColors.oceanBlue,
             shape: BoxShape.circle,
           ),
-          child: const Icon(Icons.monitor_heart_outlined,
+          child: const Icon(Symbols.monitor_heart,
               color: Colors.white, size: 22),
         ),
         const SizedBox(width: 10),
@@ -88,7 +89,7 @@ class GoogleButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return OutlinedButton.icon(
       onPressed: onPressed,
-      icon: const Icon(Icons.g_mobiledata, size: 30),
+      icon: const Icon(Symbols.g_mobiledata, size: 30),
       label: const Text('Lanjutkan dengan Google'),
     );
   }

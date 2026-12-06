@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/storage/prefs.dart';
@@ -35,8 +36,8 @@ class PageHeader extends ConsumerWidget {
           IconButton(
             tooltip: isDark ? 'Mode terang' : 'Mode gelap',
             icon: Icon(isDark
-                ? Icons.light_mode_outlined
-                : Icons.dark_mode_outlined),
+                ? Symbols.light_mode
+                : Symbols.dark_mode),
             onPressed: () =>
                 ref.read(themeModeProvider.notifier).setDark(!isDark),
           ),

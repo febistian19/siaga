@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 
 class LoadingView extends StatelessWidget {
   const LoadingView({super.key});
@@ -26,7 +27,7 @@ class ErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.wifi_off_rounded, size: 48, color: s.outline),
+            Icon(Symbols.wifi_off, size: 48, color: s.outline),
             const SizedBox(height: 12),
             Text(
               message ?? 'Gagal memuat data. Periksa koneksi internetmu.',

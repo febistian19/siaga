@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../shared/widgets/async_states.dart';
@@ -91,7 +92,7 @@ class _QuakeList extends ConsumerWidget {
                       padding: const EdgeInsets.only(bottom: 12),
                       child: Row(
                         children: [
-                          Icon(Icons.refresh, size: 16, color: s.outline),
+                          Icon(Symbols.refresh, size: 16, color: s.outline),
                           const SizedBox(width: 6),
                           Text('Tarik ke bawah untuk memperbarui data',
                               style: text.bodySmall

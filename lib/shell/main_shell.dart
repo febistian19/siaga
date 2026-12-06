@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 
 /// Kerangka dengan bilah navigasi bawah (4 tab sesuai desain).
 class MainShell extends StatelessWidget {
@@ -16,23 +17,23 @@ class MainShell extends StatelessWidget {
             shell.goBranch(i, initialLocation: i == shell.currentIndex),
         destinations: const [
           NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
+            icon: Icon(Symbols.home),
+            selectedIcon: Icon(Symbols.home, fill: 1),
             label: 'Beranda',
           ),
           NavigationDestination(
-            icon: Icon(Icons.sensors_outlined),
-            selectedIcon: Icon(Icons.sensors),
+            icon: Icon(Symbols.sensors),
+            selectedIcon: Icon(Symbols.sensors, fill: 1),
             label: 'Gempa',
           ),
           NavigationDestination(
-            icon: Icon(Icons.cloud_outlined),
-            selectedIcon: Icon(Icons.cloud),
+            icon: Icon(Symbols.partly_cloudy_day),
+            selectedIcon: Icon(Symbols.partly_cloudy_day, fill: 1),
             label: 'Cuaca',
           ),
           NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
+            icon: Icon(Symbols.person),
+            selectedIcon: Icon(Symbols.person, fill: 1),
             label: 'Profil',
           ),
         ],
