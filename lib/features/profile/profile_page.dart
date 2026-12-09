@@ -8,6 +8,8 @@ import '../../core/theme/app_theme.dart';
 import '../../shared/widgets/header_icon_button.dart';
 import '../auth/auth_providers.dart';
 import '../lokasi/lokasi_providers.dart';
+import '../notifikasi/notifikasi_controller.dart';
+import '../notifikasi/notifikasi_settings_card.dart';
 
 class ProfilePage extends ConsumerWidget {
   const ProfilePage({super.key});
@@ -52,6 +54,7 @@ class ProfilePage extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     final user = ref.watch(authStateProvider).valueOrNull;
     final isDark = ref.watch(themeModeProvider) == ThemeMode.dark;
+    final notif = ref.watch(notifikasiProvider);
     final savedCount =
         ref.watch(savedLocationsProvider).valueOrNull?.length ?? 0;
 
@@ -111,7 +114,7 @@ class ProfilePage extends ConsumerWidget {
                 tooltip: 'Notifikasi peringatan dini',
                 showDot: true,
                 onPressed: () => _toast(
-                    context, 'Notifikasi peringatan dini belum tersedia di versi ini.'),
+                    context, 'Atur notifikasi gempa di bagian Pengaturan di bawah.'),
               ),
             ],
           ),
@@ -229,12 +232,22 @@ class ProfilePage extends ConsumerWidget {
                 _SettingRow(
                   icon: Symbols.notifications_active,
                   title: 'Notifikasi Gempa',
-                  subtitle: 'Segera hadir',
-                  // Belum ada fitur notifikasi: saklar sengaja nonaktif
-                  // supaya tidak menjanjikan peringatan yang tidak dikirim.
-                  trailing: const Switch(value: false, onChanged: null),
-                  onTap: () => _toast(context,
-                      'Notifikasi gempa belum tersedia di versi ini.'),
+                  subtitle: notif.enabled
+                      ? 'Aktif • cek tiap ±15 menit'
+                      : 'Nonaktif',
+                  trailing: Switch(
+                    value: notif.enabled,
+                    onChanged: notif.busy
+                        ? null
+                        : (v) async {
+                            final error = await ref
+                                .read(notifikasiProvider.notifier)
+                                .setEnabled(v);
+                            if (error != null && context.mounted) {
+                              _toast(context, error);
+                            }
+                          },
+                  ),
                 ),
                 _SettingRow(
                   icon: Symbols.info,
@@ -245,6 +258,10 @@ class ProfilePage extends ConsumerWidget {
               ],
             ),
           ),
+          if (notif.enabled) ...[
+            const SizedBox(height: 12),
+            const NotifikasiSettingsCard(),
+          ],
           const SizedBox(height: 12),
 
           // Sumber data

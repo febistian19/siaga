@@ -19,12 +19,6 @@ import '../gempa/widgets/magnitude_badge.dart';
 const _lightBlue = Color(0xFFD3E4FF); // teks sekunder di kartu biru
 const _deepBlue = Color(0xFF00315B); // ujung gradien kartu biru
 
-void _soon(BuildContext context, String what) {
-  ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(content: Text('$what dibuat di langkah berikutnya.')),
-  );
-}
-
 class BerandaPage extends ConsumerWidget {
   const BerandaPage({super.key});
 
@@ -89,7 +83,7 @@ class BerandaPage extends ConsumerWidget {
                   icon: Symbols.notifications,
                   tooltip: 'Notifikasi peringatan dini',
                   showDot: true,
-                  onPressed: () => _soon(context, 'Notifikasi peringatan dini'),
+                  onPressed: () => context.go('/profil'),
                 ),
               ],
             ),
@@ -523,7 +517,7 @@ class _QuickMenu extends StatelessWidget {
           s.surfaceContainerLow, () => context.push('/lokasi')),
       _MenuItem(Symbols.shield, 'Tips Siaga', s.tertiary,
           s.tertiaryContainer.withValues(alpha: 0.6),
-          () => _soon(context, 'Halaman Tips Siaga')),
+          () => context.push('/tips')),
     ];
 
     return Column(

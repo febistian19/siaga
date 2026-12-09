@@ -94,6 +94,9 @@ class TentangPage extends StatelessWidget {
             body('Siaga adalah proyek pembelajaran dan bukan aplikasi resmi BMKG. '
                 'Untuk informasi resmi dan peringatan dini, rujuk BMKG '
                 '(bmkg.go.id).'),
+            body('Notifikasi gempa dikirim lewat pengecekan berkala di perangkat '
+                '(sekitar tiap 15 menit), bukan push real-time, dan dapat '
+                'tertunda saat HP dalam mode hemat baterai.'),
           ]),
           section('Dibuat dengan', [
             body('Flutter, Firebase (Authentication dan Cloud Firestore), '

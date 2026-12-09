@@ -45,6 +45,9 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   material_symbols_icons: ^4.2960.0
+  flutter_local_notifications: ^23.0.4
+  workmanager: ^0.10.10
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:

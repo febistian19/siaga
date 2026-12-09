@@ -317,11 +317,7 @@ class _Header extends ConsumerWidget {
                   icon: Symbols.notifications,
                   tooltip: 'Notifikasi peringatan dini',
                   showDot: true,
-                  onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                        content: Text(
-                            'Notifikasi peringatan dini belum tersedia di versi ini.')),
-                  ),
+                  onPressed: () => context.go('/profil'),
                 ),
               ],
             ),

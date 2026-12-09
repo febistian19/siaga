@@ -18,6 +18,7 @@ import '../../features/onboarding/onboarding_page.dart';
 import '../../features/profile/profile_page.dart';
 import '../../features/profile/tentang_page.dart';
 import '../../features/splash/splash_page.dart';
+import '../../features/tips/tips_page.dart';
 import '../../shell/main_shell.dart';
 
 /// Memberi tahu router setiap kali status login berubah (masuk/keluar),
@@ -59,6 +60,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/register', builder: (_, __) => const RegisterPage()),
       GoRoute(path: '/lokasi', builder: (_, __) => const LokasiPage()),
       GoRoute(path: '/tentang', builder: (_, __) => const TentangPage()),
+      GoRoute(path: '/tips', builder: (_, __) => const TipsPage()),
       StatefulShellRoute.indexedStack(
         builder: (_, __, shell) => MainShell(shell: shell),
         branches: [
