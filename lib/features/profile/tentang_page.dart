@@ -89,6 +89,11 @@ class TentangPage extends StatelessWidget {
                 style: text.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
             body('Kode dan nama wilayah dari proyek cahyadsn/wilayah (lisensi MIT), '
                 'berdasarkan Kepmendagri No 300.2.2-2138 Tahun 2025.'),
+            const SizedBox(height: 4),
+            Text('Peta dasar',
+                style: text.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+            body('Peta lokasi gempa memakai ubin peta © OpenStreetMap '
+                'contributors (openstreetmap.org/copyright).'),
           ]),
           section('Penting', [
             body('Siaga adalah proyek pembelajaran dan bukan aplikasi resmi BMKG. '
